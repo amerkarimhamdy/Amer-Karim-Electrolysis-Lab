@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-electrolysis-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Electrolysis and Faraday's laws: charge, moles of electrons, mass deposited and gas volume at STP, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}

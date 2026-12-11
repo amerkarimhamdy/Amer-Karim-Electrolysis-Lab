@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amer Karim — Electrolysis Lab</title>
+<style>
+:root{--ink:#13212c;--muted:#5b7085;--line:#d8e1e8;--bg:#f5f8fa;--accent:#0b6f9c;--warn:#a3231b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--ink);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
+main{max-width:920px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+input,select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe;direction:ltr;text-align:left}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.err{color:var(--warn);font-weight:600}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+</style>
+<header>
+  <h1>Amer Karim — Electrolysis Lab</h1>
+  <p>قوانين فاراداي للتحليل الكهربي: الشحنة، مولات الإلكترونات، الكتلة المترسبة وحجم الغاز</p>
+</header>
+<main>
+<section>
+  <h2>1) الشحنة والزمن والتيار</h2>
+  <div class="grid">
+    <div><label for="cur">التيار I (A)</label><input id="cur" value="2"></div>
+    <div><label for="sec">الزمن t (s)</label><input id="sec" value="300"></div>
+  </div>
+  <p class="hint">Q = I t، والفاراداي الواحد = 96485 كولوم = مول إلكترونات.</p>
+  <p style="margin-top:12px"><button onclick="runCharge()">احسب الشحنة</button></p>
+  <div id="cout"></div>
+</section>
+
+<section>
+  <h2>2) الكتلة المترسبة</h2>
+  <div class="grid">
+    <div><label for="cur2">التيار I (A)</label><input id="cur2" value="2"></div>
+    <div><label for="sec2">الزمن t (s)</label><input id="sec2" value="300"></div>
+    <div><label for="sp">المادة</label>
+      <select id="sp">
+        <option value="Ag">فضة Ag⁺</option><option value="Cu">نحاس Cu²⁺</option><option value="Zn">زنك Zn²⁺</option>
+        <option value="Fe">حديد Fe³⁺</option><option value="Al">ألومنيوم Al³⁺</option>
+      </select></div>
+  </div>
+  <p class="hint">m = Q M / (z F)، و z عدد الإلكترونات في نصف التفاعل.</p>
+  <p style="margin-top:12px"><button onclick="runMass()">احسب الكتلة</button></p>
+  <div id="mout"></div>
+</section>
+
+<section>
+  <h2>3) الزمن اللازم لكتلة معينة</h2>
+  <div class="grid">
+    <div><label for="want">الكتلة المطلوبة (g)</label><input id="want" value="1"></div>
+    <div><label for="cur3">التيار I (A)</label><input id="cur3" value="1"></div>
+    <div><label for="sp3">المادة</label>
+      <select id="sp3">
+        <option value="Ag">فضة Ag⁺</option><option value="Cu">نحاس Cu²⁺</option><option value="Zn">زنك Zn²⁺</option>
+        <option value="Fe">حديد Fe³⁺</option><option value="Al">ألومنيوم Al³⁺</option>
+      </select></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runTime()">احسب الزمن</button></p>
+  <div id="tout"></div>
+</section>
+
+<section>
+  <h2>4) الغازات عند STP وجدول الفاراداي</h2>
+  <div class="grid">
+    <div><label for="cur4">التيار I (A)</label><input id="cur4" value="2"></div>
+    <div><label for="sec4">الزمن t (s)</label><input id="sec4" value="300"></div>
+    <div><label for="gas">الغاز</label>
+      <select id="gas"><option value="H2">هيدروجين H₂</option><option value="O2">أكسجين O₂</option><option value="Cl2">كلور Cl₂</option></select></div>
+  </div>
+  <p class="hint">حجم الغاز عند STP = مولات الغاز × 22.414 لتر. والجدول يوضح اللي فاراداي واحد يترسبه من كل مادة.</p>
+  <p style="margin-top:12px"><button onclick="runGas()">احسب الحجم</button></p>
+  <div id="gout"></div>
+</section>
+<footer>Amer Karim · التحليل الكهربي · F = 96485 C/mol · الحجم المولي 22.414 L</footer>
+</main>
+<script src="lib.js"></script>
+<script>
+function row(t, v) { return '<tr><th>' + t + '</th><td class="num">' + v + '</td></tr>'; }
+function show(id, rows) { document.getElementById(id).innerHTML = '<table>' + rows.join('') + '</table>'; }
+function fail(id, e) { document.getElementById(id).innerHTML = '<p class="err">' + e.message + '</p>'; }
+function num(x) { return Number(x).toLocaleString('en-US', { maximumFractionDigits: 4 }); }
+function v(id) { return document.getElementById(id).value; }
+
+function runCharge() {
+  try {
+    var q = Electrolysis.charge(v('cur'), v('sec'));
+    show('cout', [row('الشحنة Q', num(q) + ' C'), row('مولات الإلكترونات', num(Electrolysis.molesElectrons(q)) + ' mol')]);
+  } catch (e) { fail('cout', e); }
+}
+
+function runMass() {
+  try {
+    var q = Electrolysis.charge(v('cur2'), v('sec2'));
+    var s = Electrolysis.species(v('sp'));
+    show('mout', [
+      row('الشحنة Q', num(q) + ' C'),
+      row('الكتلة المولية M', num(s.molarMass) + ' g/mol'),
+      row('عدد الإلكترونات z', s.electrons),
+      row('الكتلة المترسبة', num(Electrolysis.massDeposited(q, v('sp'))) + ' g')
+    ]);
+  } catch (e) { fail('mout', e); }
+}
+
+function runTime() {
+  try {
+    var t = Electrolysis.timeForMass(v('want'), v('sp3'), v('cur3'));
+    show('tout', [row('الزمن', num(t) + ' s'), row('بالدقايق', num(t / 60) + ' min'), row('بالساعات', num(t / 3600) + ' h')]);
+  } catch (e) { fail('tout', e); }
+}
+
+function runGas() {
+  try {
+    var q = Electrolysis.charge(v('cur4'), v('sec4'));
+    var rows = [row('حجم الغاز عند STP', num(Electrolysis.gasVolumeAtSTP(q, v('gas'))) + ' L')];
+    ['Ag', 'Cu', 'Al'].forEach(function (k) {
+      rows.push(row('فاراداي واحد يترسب ' + Electrolysis.SPECIES[k].nameAr, num(Electrolysis.perFaraday(k)) + ' g'));
+    });
+    show('gout', rows);
+  } catch (e) { fail('gout', e); }
+}
+</script>
+</html>
